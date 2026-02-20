@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Analizador de Gastos Hormiga</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.2.67/pdf.min.mjs" type="module"></script>
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+  </head>
+  <body>
+    <header>
+      <h1>Analizador de Estados de Cuenta</h1>
+      <p>
+        Sube PDFs y screenshots de pagos para detectar ingresos, egresos, gastos hormiga y crear un presupuesto mensual sugerido.
+      </p>
+    </header>
+
+    <main>
+      <section class="card upload-card">
+        <h2>Cargar documentos</h2>
+        <p>
+          Puedes subir múltiples estados de cuenta de distintos bancos y capturas de comprobantes.
+        </p>
+        <label class="file-label">
+          <span>Selecciona archivos (PDF, PNG, JPG)</span>
+          <input type="file" id="fileInput" multiple accept=".pdf,image/*" />
+        </label>
+        <button id="analyzeBtn">Analizar documentos</button>
+        <p id="status" role="status"></p>
+      </section>
+
+      <section class="grid">
+        <article class="card" id="summaryCard">
+          <h2>Resumen financiero</h2>
+          <ul id="summaryList"></ul>
+        </article>
+
+        <article class="card" id="budgetCard">
+          <h2>Presupuesto sugerido</h2>
+          <ul id="budgetList"></ul>
+        </article>
+      </section>
+
+      <section class="card">
+        <h2>Gastos hormiga detectados</h2>
+        <p class="muted">Movimientos recurrentes y pequeños con impacto acumulado mensual.</p>
+        <div id="microSpending"></div>
+      </section>
+
+      <section class="card">
+        <h2>Posibles dudas para confirmar</h2>
+        <p class="muted">
+          Sólo se muestran transacciones donde el sistema no está seguro (por ejemplo, posibles duplicados).
+        </p>
+        <div id="reviewQueue"></div>
+      </section>
+
+      <section class="card">
+        <h2>Transacciones detectadas</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Fecha</th>
+              <th>Cuenta/Fuente</th>
+              <th>Descripción</th>
+              <th>Tipo</th>
+              <th>Monto</th>
+              <th>Categoría</th>
+            </tr>
+          </thead>
+          <tbody id="transactionsTable"></tbody>
+        </table>
+      </section>
+    </main>
+
+    <template id="reviewItemTemplate">
+      <div class="review-item">
+        <p></p>
+        <div class="review-actions">
+          <button data-action="same">Sí, es duplicado</button>
+          <button data-action="different">No, son distintos</button>
+        </div>
+      </div>
+    </template>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
